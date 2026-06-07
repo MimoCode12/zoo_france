@@ -1,0 +1,308 @@
+/* Import Google Font: Quicksand */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap');
+
+:root {
+    --bg-color: #f4f1ea;
+    --container-bg: #ffffff;
+    --primary-green: #2e7d32;
+    --secondary-green: #4caf50;
+    --accent-yellow: #fbc02d;
+    --text-color: #3e2723;
+    --light-brown: #8d6e63;
+    --table-header: #388e3c;
+    --table-stripe: #f1f8e9;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(#2e7d32 0.5px, transparent 0.5px); /* Subtle nature-pattern feel */
+    background-size: 20px 20px;
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: var(--container-bg);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    border: 3px solid var(--primary-green);
+}
+
+h1, h2, h3 {
+    color: var(--primary-green);
+    margin-top: 0;
+}
+
+h1 {
+    font-weight: 700;
+    text-align: center;
+    border-bottom: 2px dashed var(--accent-yellow);
+    padding-bottom: 10px;
+}
+
+h2 {
+    font-weight: 600;
+    margin-top: 30px;
+    border-left: 5px solid var(--accent-yellow);
+    padding-left: 15px;
+}
+
+/* Links and Buttons */
+a {
+    color: var(--primary-green);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--secondary-green);
+    text-decoration: underline;
+}
+
+/* Specific styling for links that act as buttons/navigation */
+ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+li a, p a {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--primary-green);
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+li a:hover, p a:hover {
+    background-color: var(--accent-yellow);
+    color: var(--text-color);
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+th {
+    background-color: var(--table-header);
+    color: white;
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+tr:nth-child(even) {
+    background-color: var(--table-stripe);
+}
+
+tr:hover {
+    background-color: #e8f5e9;
+}
+
+/* Forms */
+input[type="text"], 
+input[type="password"], 
+input[type="number"], 
+input[type="date"], 
+select, 
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: var(--primary-green);
+    outline: none;
+}
+
+input[type="submit"] {
+    background-color: var(--primary-green);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: block;
+    margin: 20px auto;
+}
+
+input[type="submit"]:hover {
+    background-color: var(--accent-yellow);
+    color: var(--text-color);
+    transform: scale(1.05);
+}
+
+.message {
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 8px;
+    background-color: #fff9c4;
+    border-left: 5px solid var(--accent-yellow);
+    color: var(--text-color);
+    text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+        margin: 10px;
+    }
+}
+
+.admin-profile {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.admin-profile img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-green);
+}
+/* Grille pour le tableau de bord (les 4 blocs) */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* Styles de base pour chaque carte du tableau de bord */
+.card {
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    border: 2px solid;
+}
+
+.card-number {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.card-label {
+    font-weight: 600;
+}
+
+/* Couleurs spécifiques des cartes (utilisent tes variables existantes) */
+.card-green  { background: #e8f5e9; border-color: var(--primary-green); color: var(--primary-green); }
+.card-yellow { background: #fff9c4; border-color: var(--accent-yellow); color: var(--text-color); }
+.card-blue   { background: #e3f2fd; border-color: #2196f3; color: #1976d2; }
+.card-orange { background: #fbe9e7; border-color: #ff5722; color: #d84315; }
+
+/* Grille pour les boutons d'actions rapides tout en bas */
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+}
+
+.actions-grid li {
+    width: 100%;
+}
+
+.actions-grid li a {
+    display: block;
+    text-align: center;
+    width: 100%;
+}
+
+/* Style spécial pour le bouton déconnexion rouge */
+.actions-grid li a.logout {
+    background-color: #d32f2f;
+}
+
+.actions-grid li a.logout:hover {
+    background-color: #b71c1c;
+    color: white;
+}
+/* Barre de navigation du haut (Retour / Ajouter) */
+.action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.action-bar a.btn-add {
+    background-color: var(--secondary-green);
+}
+
+/* Zone d'actions dans le tableau */
+.table-actions {
+    display: flex;
+    gap: 5px;
+}
+
+/* Petits boutons d'administration */
+.table-actions a {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    border-radius: 5px; /* Un peu plus carré/pro pour le tableau */
+    color: white;
+}
+
+.table-actions a.btn-mod {
+    background-color: #ffb74d; /* Orange pour modifier */
+    color: #3e2723; /* Texte foncé pour rester lisible */
+}
+
+.table-actions a.btn-sup {
+    background-color: #e57373; /* Rouge pour supprimer */
+}
+
+/* Hover pour les boutons du tableau */
+.table-actions a:hover {
+    transform: translateY(-1px);
+    text-decoration: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
